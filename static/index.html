@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard we:digitek</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="topo">
+        <span class="botao_menu" onclick="toggleLateral()">☰</span>
+        <span class="marca">we:<strong>digitek</strong></span>
+    </header>
+
+    <div class="layout">
+        <aside class="lateral" id="menu_lateral">
+            <nav class="lista_nav">
+                <div class="item_nav ativa" onclick="mudarPainel('dados', this)">Estatísticas</div>
+                <div class="item_nav" onclick="mudarPainel('camera', this)">Monitor IA</div>
+                <div class="item_nav" onclick="mudarPainel('categorias', this)">Categorias</div>
+                <div class="item_nav" onclick="mudarPainel('ajustes', this)">Definições</div>
+            </nav>
+        </aside>
+
+        <main class="principal">
+            
+            <div id="painel-dados" class="aba">
+                <h1 class="titulo">Painel de Dados</h1>
+                <div class="grade_caixas">
+                    <div class="caixa">
+                        <span class="label">Total Deteções</span>
+                        <div id="v_total" class="numero azul">0</div>
+                    </div>
+                    <div class="caixa">
+                        <span class="label">Último Registo</span>
+                        <div id="v_ultimo" class="numero verde">-</div>
+                    </div>
+                </div>
+
+                <div class="content_tabela">
+                    <div class="topo_tabela">
+                        <h2>Histórico Recente</h2>
+                        <div class="filtros">
+                            <select id="sel_cat" onchange="atualizar()">
+                                <option value="todos">Todos</option>
+                                <option value="Pessoa">Pessoas</option>
+                                <option value="Telemóvel">Telemóveis</option>
+                                <option value="Computador">Computadores</option>
+                            </select>
+                            <select id="sel_tempo" onchange="atualizar()">
+                                <option value="tudo">Tudo</option>
+                                <option value="hoje">Hoje</option>
+                                <option value="hora">Última Hora</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="rolagem">
+                        <table>
+                            <thead><tr><th>Objeto</th><th>Momento</th></tr></thead>
+                            <tbody id="corpo_tabela"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="painel-camera" class="aba escondida">
+                <h1 class="titulo">Consola da Câmara</h1>
+                <div class="caixa controlo">
+                    <div class="info_ia">
+                        <h3>Estado do Modelo</h3>
+                        <span id="sinal" class="tag off">Desligado</span>
+                    </div>
+                    <div class="botoes">
+                        <button onclick="comandoIA('ligar')" class="btn ligar">Ligar</button>
+                        <button onclick="comandoIA('parar')" class="btn parar">Parar</button>
+                    </div>
+                </div>
+                <div class="zona_video">
+                    <img id="player" src="">
+                </div>
+            </div>
+
+            <div id="painel-categorias" class="aba escondida">
+                <h1 class="titulo">Análise por Objeto</h1>
+                <div class="grade_mini">
+                    <div class="bloco b_azul"><h4>Pessoas</h4><p id="c_person">0</p></div>
+                    <div class="bloco b_verde"><h4>Telemóveis</h4><p id="c_phone">0</p></div>
+                    <div class="bloco b_laranja"><h4>Computadores</h4><p id="c_laptop">0</p></div>
+                    <div class="bloco b_ciano"><h4>Garrafas</h4><p id="c_bottle">0</p></div>
+                    <div class="bloco b_cinza"><h4>Cadeiras</h4><p id="c_chair">0</p></div>
+                    <div class="bloco b_roxo"><h4>Mochilas</h4><p id="c_backpack">0</p></div>
+                </div>
+            </div>
+
+            <div id="painel-ajustes" class="aba escondida">
+                <h1 class="titulo">Definições do Sistema</h1>
+                <div class="caixa form">
+                    <div class="linha_ajuste">
+                        <div class="texto_ajuste">
+                            <label>Sensibilidade da IA</label>
+                            <small>Define a precisão mínima para registar um objeto.</small>
+                        </div>
+                        <div class="input_ia">
+                            <input type="range" id="f_conf" min="0.2" max="0.9" step="0.05" oninput="enviarConfig()">
+                            <span id="val_conf" class="badge">0.40</span>
+                        </div>
+                    </div>
+                    <div class="linha_ajuste">
+                        <div class="texto_ajuste">
+                            <label>Memória de Rastreio</label>
+                            <small>Tempo que a IA espera antes de contar a mesma pessoa de novo.</small>
+                        </div>
+                        <div class="input_ia">
+                            <input type="range" id="f_pac" min="5" max="100" step="5" oninput="enviarConfig()">
+                            <span id="val_pac" class="badge">15</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="caixa form perigo">
+                    <div class="texto_ajuste">
+                        <label>Limpeza de Dados</label>
+                        <small>Apaga todos os registos da base de dados permanentemente.</small>
+                    </div>
+                    <button onclick="limpar()" class="btn_del">Apagar Histórico</button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
